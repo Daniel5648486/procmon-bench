@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "Please cite this software when using the benchmark protocol."
+type: software
+title: procmon-bench
+authors:
+  - family-names: Lin
+    given-names: Da Yuan
+  - family-names: Bernal Neira
+    given-names: David E.
+version: 0.1.0
+license: MIT
+repository-code: "https://github.com/Daniel5648486/procmon-bench"

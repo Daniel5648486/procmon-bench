@@ -1,0 +1,13 @@
+{
+  "title": "procmon-bench",
+  "description": "Reproducible process-monitoring evaluation with independent normal calibration, causal score windows, and operator-burden metrics.",
+  "creators": [
+    {"name": "Lin, Da Yuan"},
+    {"name": "Bernal Neira, David E."}
+  ],
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "mit",
+  "version": "0.1.0",
+  "keywords": ["process monitoring", "fault detection", "benchmark", "operator burden"]
+}
