@@ -1,0 +1,976 @@
+{
+  "phase": 2,
+  "sources": {
+    "onset": {
+      "path": "local-deep-20261112/final-e-20261115/local-results-22224330/PAIRED_REPORT.json",
+      "sha256": "de8c91d6f4aa02bc36e32616bfe87ce12dab4ea8dc28b057900159d9de7d65d4"
+    },
+    "notifications": {
+      "path": "benchmark-followup-20261205/tep-matched-burden/TEP_MATCHED_BURDEN_RESULTS.json",
+      "sha256": "5c5d9c704c0a1e957bbd0696a67762e71e723d5c4bfb4df1442f3846b2489e70"
+    },
+    "dual_burden": {
+      "path": "benchmark-followup-20261205/tep-dual-burden-confirmation/DUAL_BURDEN_CONFIRMATION.json",
+      "sha256": "67b35509d0b4920cc1d6a6ce06c2c451bb6623ec8248efb3a0d3e71c40e7806c"
+    },
+    "bosch": {
+      "path": "benchmark-followup-20261205/bosch-wafer-review/BOSCH_ROLL_RESULTS.json",
+      "sha256": "8e77555c4f23be8c876bedb2fd91d37ced882a9373bd5a0511b97632faf6bc0f"
+    },
+    "norm": {
+      "path": "benchmark-followup-20261205/tep-ablation/GPT_RESIDUAL_ABLATION.json",
+      "sha256": "6a7138dddc0903dbff6c5688993136b66ae6eb3a94b99c18ea4c22591047457b"
+    },
+    "paired": {
+      "path": "routeA-final-202612/named-panel-v1/results/NAMED_FACTORIAL_RESULTS_DEDUP.json",
+      "sha256": "60e6732d6695ced60b38d54c4d396ef50dc3100c3cd84429b57876479750b45c"
+    },
+    "panel": {
+      "path": "routeA-final-202612/named-panel-v1/results/ALIGNED_MASTER_BENCHMARK.json",
+      "sha256": "850d651d53bdc064ead5177aa48ae4f298987466e18fdda65f1bfd7eda94fd25"
+    },
+    "loop": {
+      "path": "routeA-final-202612/evidence/IDV5_MATCHED_BURDEN_FINAL.json",
+      "sha256": "39feb41f4ebbd7287dbedfdc6447b4da6972dccb65dc305a73a6a01aca9acf8a"
+    },
+    "loop_confirm": {
+      "path": "routeA-final-202612/evidence/IDV5_NORMAL_CONFIRMATION.json",
+      "sha256": "a90daace586d1e351bfc8b58496f31e5fbece782ec59c2f8acf17425ceffc2e3"
+    },
+    "zero": {
+      "path": "routeA-final-202612/named-panel-v1/results/GPT4TS_ZERO_SCORE_AUDIT.json",
+      "sha256": "39c3b81b1efeb1aff820f367158616b8a90aa85806767f2fb707024baaf92716"
+    },
+    "ridge": {
+      "path": "benchmark-followup-20261205/RIDGE_SENSITIVITY.json",
+      "sha256": "5c3dbda61b5253eb4e020e4e6536a5eee0103eae943d872833c070cd20d1bf49"
+    },
+    "factorial": {
+      "path": "benchmark-followup-20261205/LAM_FACTORIAL.json",
+      "sha256": "ef22bf5b974401d435d69b540abb6d871cba0cf6423dc4835d01bc37c5eac312"
+    },
+    "rank": {
+      "path": "semiconductor-fdc-20261118/audit/MCD_NUMERICAL_REVIEW.json",
+      "sha256": "4c4c05b4746a23c5826c7c9989382459f5eaae980c3303febfee28d54ce5b31b"
+    },
+    "swapping": {
+      "path": "routeA-final-202612/evidence/SWAPPING_ABLATION_RESULTS.json",
+      "sha256": "35b724abb527df3b629eb701da18607048be80a9ac69eb7e7a3bde38a2660fd2"
+    },
+    "precision": {
+      "path": "benchmark-followup-20261205/LAM_COVARIANCE.json",
+      "sha256": "2b37f429289c123d18e162d7663a0b8c98c3026095d8ef2bdcd52883f6515901"
+    }
+  },
+  "pitfalls": [
+    {
+      "id": "P1",
+      "title": "固定起故時間改變早期比較",
+      "scope": "TEP 原始固定／隨機起故面板，各 400 條故障軌跡",
+      "evidence_design": "同模型群組內配對的描述差，歷史評估協議",
+      "finding": "預測相對同家族重建的 20 分鐘及時檢出差，TimesNet 從 +5 到 +2 pp，GPT4TS-FineTuned 從 +5 到 -3 pp。",
+      "recommendation": "在共同隨機起故時鐘重跑配對，報告故障窗口與分組區間。",
+      "estimates": {
+        "fault_runs_per_scenario": 400,
+        "effects_pp_fixed_then_random": {
+          "TimesNet": [
+            5.0,
+            2.0
+          ],
+          "GPT4TS-FineTuned": [
+            5.0,
+            -3.0
+          ]
+        }
+      },
+      "locators": [
+        {
+          "source": "onset",
+          "json_pointer": "/fixed/forecast_pairs/TimesNetForecast/metrics/T20"
+        },
+        {
+          "source": "onset",
+          "json_pointer": "/fixed/forecast_pairs/GPT4TSForecast/metrics/T20"
+        },
+        {
+          "source": "onset",
+          "json_pointer": "/random/forecast_pairs/TimesNetForecast/metrics/T20"
+        },
+        {
+          "source": "onset",
+          "json_pointer": "/random/forecast_pairs/GPT4TSForecast/metrics/T20"
+        }
+      ]
+    },
+    {
+      "id": "P2",
+      "title": "通知起次掩蓋持續警報",
+      "scope": "TEP 單一通知預算的融合臂反例",
+      "evidence_design": "凍結後的獨立測試與直接計數",
+      "finding": "32 條正常軌跡共 32 次通知，正常確認啟用 27,520/27,552 個端點（99.88%）。完整窗晚期覆蓋 100%，前 15 分鐘的新通知為 0/240。另一批凍結後的雙負擔確認通過，融合臂相對 MCD 的晚期差 +2.85 pp（校正區間 +2.43 至 +3.28 pp，146/160 條具完整晚期窗）。",
+      "recommendation": "同時限制通知起次與確認啟用時間，並使用實際時間間隔核對啟用率。",
+      "estimates": {
+        "active_endpoints": 27520,
+        "eligible_endpoints": 27552,
+        "normal_runs": 32,
+        "notices": 32,
+        "late_coverage": 1.0,
+        "independently_dual_matched_late_delta": 0.028453947368421054,
+        "independently_dual_matched_interval": [
+          0.024342105263157894,
+          0.0328125
+        ]
+      },
+      "locators": [
+        {
+          "source": "notifications",
+          "json_pointer": "/summary/summary/Hybrid"
+        },
+        {
+          "source": "notifications",
+          "json_pointer": "/summary/test_normal_runs"
+        },
+        {
+          "source": "notifications",
+          "json_pointer": "/summary/scheduled_fault_runs"
+        },
+        {
+          "source": "dual_burden",
+          "json_pointer": "/summary"
+        }
+      ]
+    },
+    {
+      "id": "P3",
+      "title": "短警報造成大量晶圓覆核",
+      "scope": "BOSCH 五個按日期留出的歷史批次，39 片有獨立量測的晶圓",
+      "evidence_design": "按物理量測標記的品質超規，兩個操作政策的回溯比較",
+      "finding": "Ridge25 雙負擔政策僅在正常可評估時間的 0.047% 啟用，仍送審 33/35 片正常晶圓。加入覆核預算後送審 8/35 片，品質超規命中從 4/4 降至 3/4。",
+      "recommendation": "同報通知、啟用時間、每片正常晶圓覆核率及量測缺值，保留品質超規與故障真值的定義。",
+      "estimates": {
+        "dual": {
+          "active_seconds": 10.59999942779541,
+          "detected": 4,
+          "excursions": 4,
+          "normal": 35,
+          "normal_review": 33,
+          "observable_seconds": 22629.799999713898,
+          "starts": 36
+        },
+        "triple": {
+          "active_seconds": 4.000000238418579,
+          "detected": 3,
+          "excursions": 4,
+          "normal": 35,
+          "normal_review": 8,
+          "observable_seconds": 22629.799999713898,
+          "starts": 8
+        },
+        "excluded_without_metrology": 7
+      },
+      "locators": [
+        {
+          "source": "bosch",
+          "json_pointer": "/summary/Ridge25/dual"
+        },
+        {
+          "source": "bosch",
+          "json_pointer": "/summary/Ridge25/triple"
+        },
+        {
+          "source": "bosch",
+          "json_pointer": "/no_metrology"
+        }
+      ]
+    },
+    {
+      "id": "P4",
+      "title": "局部正規化改變持續訊號，迴路介入改變正常負擔",
+      "scope": "TEP 獨立留出與開發期機理消融，另列 LAM33 歷史留出",
+      "evidence_design": "同權重殘差探查、具名重建配對、單迴路介入及獨立正常確認分別提供不同證據",
+      "finding": "IDV5 的 GPT4TS-FineTuned 同權重旁路查核中，XMV11 晚期平均配對殘差超額由原生 0.0072 增至 4.08（8 對）。獨立 TEP 面板的 PCA 重建 LocalNorm 晚期差 -30.16 pp，Holm p = 0.02637，通過正常負擔檢查。LAM33 重建的同架構對照見下表。IDV5 搬移舊門檻的表面差為 +25.00 至 +35.21 pp，半增益正常啟用端點達 1.69%–2.11%。分段校準後，兩批正常測試仍未證實等效。",
+      "recommendation": "分別凍結正規化、權重與門檻，比較單迴路介入時另用獨立正常資料驗證負擔。",
+      "estimates": {
+        "residual_excess": {
+          "native": 0.007249335685628466,
+          "bypass_segment_norm": 4.081364870071411
+        },
+        "residual_pairs": 8,
+        "pca_delta": -0.3015625,
+        "pca_ci95": [
+          -0.3190104166666667,
+          -0.28697916666666673
+        ],
+        "pca_holm_p": 0.0263671875,
+        "lam_reconstruction": {
+          "TimesNet25": [
+            {
+              "scale": "GlobalStandard",
+              "normal_reviews": 37,
+              "normals": 37,
+              "hits": 6,
+              "faults": 6
+            },
+            {
+              "scale": "LocalNorm",
+              "normal_reviews": 1,
+              "normals": 37,
+              "hits": 2,
+              "faults": 6
+            }
+          ],
+          "GPT4TS25-FrozenReadout": [
+            {
+              "scale": "GlobalStandard",
+              "normal_reviews": 37,
+              "normals": 37,
+              "hits": 6,
+              "faults": 6
+            },
+            {
+              "scale": "LocalNorm",
+              "normal_reviews": 4,
+              "normals": 37,
+              "hits": 1,
+              "faults": 6
+            }
+          ]
+        },
+        "normal_confirmation_pairs": 96,
+        "transferred_threshold_late_deltas": [
+          0.33489583333333334,
+          0.35208333333333336,
+          0.24999999999999997
+        ],
+        "transferred_threshold_half_normal_active": [
+          0.02096399535423926,
+          0.016898954703832746,
+          0.021138211382113813
+        ]
+      },
+      "locators": [
+        {
+          "source": "norm",
+          "json_pointer": "/window_results/6"
+        },
+        {
+          "source": "norm",
+          "json_pointer": "/window_results/14"
+        },
+        {
+          "source": "norm",
+          "json_pointer": "/window_results/22"
+        },
+        {
+          "source": "norm",
+          "json_pointer": "/window_results/30"
+        },
+        {
+          "source": "norm",
+          "json_pointer": "/window_results/38"
+        },
+        {
+          "source": "norm",
+          "json_pointer": "/window_results/46"
+        },
+        {
+          "source": "norm",
+          "json_pointer": "/window_results/54"
+        },
+        {
+          "source": "norm",
+          "json_pointer": "/window_results/62"
+        },
+        {
+          "source": "norm",
+          "json_pointer": "/window_results/7"
+        },
+        {
+          "source": "norm",
+          "json_pointer": "/window_results/15"
+        },
+        {
+          "source": "norm",
+          "json_pointer": "/window_results/23"
+        },
+        {
+          "source": "norm",
+          "json_pointer": "/window_results/31"
+        },
+        {
+          "source": "norm",
+          "json_pointer": "/window_results/39"
+        },
+        {
+          "source": "norm",
+          "json_pointer": "/window_results/47"
+        },
+        {
+          "source": "norm",
+          "json_pointer": "/window_results/55"
+        },
+        {
+          "source": "norm",
+          "json_pointer": "/window_results/63"
+        },
+        {
+          "source": "paired",
+          "json_pointer": "/comparisons/47"
+        },
+        {
+          "source": "zero",
+          "json_pointer": "/results"
+        },
+        {
+          "source": "panel",
+          "json_pointer": "/rows/72"
+        },
+        {
+          "source": "panel",
+          "json_pointer": "/rows/73"
+        },
+        {
+          "source": "panel",
+          "json_pointer": "/rows/68"
+        },
+        {
+          "source": "panel",
+          "json_pointer": "/rows/69"
+        },
+        {
+          "source": "loop",
+          "json_pointer": "/results"
+        },
+        {
+          "source": "loop_confirm",
+          "json_pointer": "/results"
+        },
+        {
+          "source": "loop_confirm",
+          "json_pointer": "/new_paired_normals"
+        }
+      ]
+    },
+    {
+      "id": "P5",
+      "title": "少量目標正常校準對晶圓選擇敏感",
+      "scope": "LAM33 歷史回放，以晶圓為單位",
+      "evidence_design": "精確組合計數與固定 Ridge 權重的分層回放",
+      "finding": "16 片正常校準的 q95 規則有 12,875,529,513/12,875,774,670 個組合（99.9981%）得到 0/6。來源門檻為 3/6。固定來源尺度、EWMA α = 0.25 與連續兩點時，65 組來源門檻皆命中 6/6，目標門檻皆為 3/6，平均正常覆核率從 92.09% 降到 2.64%。",
+      "recommendation": "報告校準樣本選擇的敏感度，取得真實生產時序與獨立真值後凍結首批正常晶圓及新批測試規格。",
+      "estimates": {
+        "calibration_wafers": 16,
+        "zero_hit_subsets": 12875529513,
+        "total_subsets": 12875774670,
+        "source_hits": 3,
+        "target_faults": 6,
+        "ewma": {
+          "source": {
+            "splits": 65,
+            "fault_hits": {
+              "6": 65
+            },
+            "mean_normal_review": 0.9208791208791208
+          },
+          "local": {
+            "splits": 65,
+            "fault_hits": {
+              "3": 65
+            },
+            "mean_normal_review": 0.026373626373626374
+          }
+        }
+      },
+      "locators": [
+        {
+          "source": "ridge",
+          "json_pointer": "/campaigns/8"
+        },
+        {
+          "source": "factorial",
+          "json_pointer": "/ewma_alpha"
+        },
+        {
+          "source": "factorial",
+          "json_pointer": "/score_cells/4686"
+        },
+        {
+          "source": "factorial",
+          "json_pointer": "/score_cells/4687"
+        },
+        {
+          "source": "factorial",
+          "json_pointer": "/score_cells/4722"
+        },
+        {
+          "source": "factorial",
+          "json_pointer": "/score_cells/4723"
+        },
+        {
+          "source": "factorial",
+          "json_pointer": "/score_cells/4758"
+        },
+        {
+          "source": "factorial",
+          "json_pointer": "/score_cells/4759"
+        },
+        {
+          "source": "factorial",
+          "json_pointer": "/score_cells/4794"
+        },
+        {
+          "source": "factorial",
+          "json_pointer": "/score_cells/4795"
+        },
+        {
+          "source": "factorial",
+          "json_pointer": "/score_cells/4830"
+        },
+        {
+          "source": "factorial",
+          "json_pointer": "/score_cells/4831"
+        },
+        {
+          "source": "factorial",
+          "json_pointer": "/score_cells/4866"
+        },
+        {
+          "source": "factorial",
+          "json_pointer": "/score_cells/4867"
+        },
+        {
+          "source": "factorial",
+          "json_pointer": "/score_cells/4902"
+        },
+        {
+          "source": "factorial",
+          "json_pointer": "/score_cells/4903"
+        },
+        {
+          "source": "factorial",
+          "json_pointer": "/score_cells/4938"
+        },
+        {
+          "source": "factorial",
+          "json_pointer": "/score_cells/4939"
+        },
+        {
+          "source": "factorial",
+          "json_pointer": "/score_cells/4974"
+        },
+        {
+          "source": "factorial",
+          "json_pointer": "/score_cells/4975"
+        },
+        {
+          "source": "factorial",
+          "json_pointer": "/score_cells/5010"
+        },
+        {
+          "source": "factorial",
+          "json_pointer": "/score_cells/5011"
+        },
+        {
+          "source": "factorial",
+          "json_pointer": "/score_cells/5046"
+        },
+        {
+          "source": "factorial",
+          "json_pointer": "/score_cells/5047"
+        },
+        {
+          "source": "factorial",
+          "json_pointer": "/score_cells/5082"
+        },
+        {
+          "source": "factorial",
+          "json_pointer": "/score_cells/5083"
+        },
+        {
+          "source": "factorial",
+          "json_pointer": "/score_cells/5118"
+        },
+        {
+          "source": "factorial",
+          "json_pointer": "/score_cells/5119"
+        },
+        {
+          "source": "factorial",
+          "json_pointer": "/score_cells/5154"
+        },
+        {
+          "source": "factorial",
+          "json_pointer": "/score_cells/5155"
+        },
+        {
+          "source": "factorial",
+          "json_pointer": "/score_cells/5190"
+        },
+        {
+          "source": "factorial",
+          "json_pointer": "/score_cells/5191"
+        },
+        {
+          "source": "factorial",
+          "json_pointer": "/score_cells/5226"
+        },
+        {
+          "source": "factorial",
+          "json_pointer": "/score_cells/5227"
+        },
+        {
+          "source": "factorial",
+          "json_pointer": "/score_cells/5262"
+        },
+        {
+          "source": "factorial",
+          "json_pointer": "/score_cells/5263"
+        },
+        {
+          "source": "factorial",
+          "json_pointer": "/score_cells/5298"
+        },
+        {
+          "source": "factorial",
+          "json_pointer": "/score_cells/5299"
+        },
+        {
+          "source": "factorial",
+          "json_pointer": "/score_cells/5334"
+        },
+        {
+          "source": "factorial",
+          "json_pointer": "/score_cells/5335"
+        },
+        {
+          "source": "factorial",
+          "json_pointer": "/score_cells/5370"
+        },
+        {
+          "source": "factorial",
+          "json_pointer": "/score_cells/5371"
+        },
+        {
+          "source": "factorial",
+          "json_pointer": "/score_cells/5406"
+        },
+        {
+          "source": "factorial",
+          "json_pointer": "/score_cells/5407"
+        },
+        {
+          "source": "factorial",
+          "json_pointer": "/score_cells/5442"
+        },
+        {
+          "source": "factorial",
+          "json_pointer": "/score_cells/5443"
+        },
+        {
+          "source": "factorial",
+          "json_pointer": "/score_cells/5478"
+        },
+        {
+          "source": "factorial",
+          "json_pointer": "/score_cells/5479"
+        },
+        {
+          "source": "factorial",
+          "json_pointer": "/score_cells/5514"
+        },
+        {
+          "source": "factorial",
+          "json_pointer": "/score_cells/5515"
+        },
+        {
+          "source": "factorial",
+          "json_pointer": "/score_cells/5550"
+        },
+        {
+          "source": "factorial",
+          "json_pointer": "/score_cells/5551"
+        },
+        {
+          "source": "factorial",
+          "json_pointer": "/score_cells/5586"
+        },
+        {
+          "source": "factorial",
+          "json_pointer": "/score_cells/5587"
+        },
+        {
+          "source": "factorial",
+          "json_pointer": "/score_cells/5622"
+        },
+        {
+          "source": "factorial",
+          "json_pointer": "/score_cells/5623"
+        },
+        {
+          "source": "factorial",
+          "json_pointer": "/score_cells/5658"
+        },
+        {
+          "source": "factorial",
+          "json_pointer": "/score_cells/5659"
+        },
+        {
+          "source": "factorial",
+          "json_pointer": "/score_cells/5694"
+        },
+        {
+          "source": "factorial",
+          "json_pointer": "/score_cells/5695"
+        },
+        {
+          "source": "factorial",
+          "json_pointer": "/score_cells/5730"
+        },
+        {
+          "source": "factorial",
+          "json_pointer": "/score_cells/5731"
+        },
+        {
+          "source": "factorial",
+          "json_pointer": "/score_cells/5766"
+        },
+        {
+          "source": "factorial",
+          "json_pointer": "/score_cells/5767"
+        },
+        {
+          "source": "factorial",
+          "json_pointer": "/score_cells/5802"
+        },
+        {
+          "source": "factorial",
+          "json_pointer": "/score_cells/5803"
+        },
+        {
+          "source": "factorial",
+          "json_pointer": "/score_cells/5838"
+        },
+        {
+          "source": "factorial",
+          "json_pointer": "/score_cells/5839"
+        },
+        {
+          "source": "factorial",
+          "json_pointer": "/score_cells/5874"
+        },
+        {
+          "source": "factorial",
+          "json_pointer": "/score_cells/5875"
+        },
+        {
+          "source": "factorial",
+          "json_pointer": "/score_cells/5910"
+        },
+        {
+          "source": "factorial",
+          "json_pointer": "/score_cells/5911"
+        },
+        {
+          "source": "factorial",
+          "json_pointer": "/score_cells/5946"
+        },
+        {
+          "source": "factorial",
+          "json_pointer": "/score_cells/5947"
+        },
+        {
+          "source": "factorial",
+          "json_pointer": "/score_cells/5982"
+        },
+        {
+          "source": "factorial",
+          "json_pointer": "/score_cells/5983"
+        },
+        {
+          "source": "factorial",
+          "json_pointer": "/score_cells/6018"
+        },
+        {
+          "source": "factorial",
+          "json_pointer": "/score_cells/6019"
+        },
+        {
+          "source": "factorial",
+          "json_pointer": "/score_cells/6054"
+        },
+        {
+          "source": "factorial",
+          "json_pointer": "/score_cells/6055"
+        },
+        {
+          "source": "factorial",
+          "json_pointer": "/score_cells/6090"
+        },
+        {
+          "source": "factorial",
+          "json_pointer": "/score_cells/6091"
+        },
+        {
+          "source": "factorial",
+          "json_pointer": "/score_cells/6126"
+        },
+        {
+          "source": "factorial",
+          "json_pointer": "/score_cells/6127"
+        },
+        {
+          "source": "factorial",
+          "json_pointer": "/score_cells/6162"
+        },
+        {
+          "source": "factorial",
+          "json_pointer": "/score_cells/6163"
+        },
+        {
+          "source": "factorial",
+          "json_pointer": "/score_cells/6198"
+        },
+        {
+          "source": "factorial",
+          "json_pointer": "/score_cells/6199"
+        },
+        {
+          "source": "factorial",
+          "json_pointer": "/score_cells/6234"
+        },
+        {
+          "source": "factorial",
+          "json_pointer": "/score_cells/6235"
+        },
+        {
+          "source": "factorial",
+          "json_pointer": "/score_cells/6270"
+        },
+        {
+          "source": "factorial",
+          "json_pointer": "/score_cells/6271"
+        },
+        {
+          "source": "factorial",
+          "json_pointer": "/score_cells/6306"
+        },
+        {
+          "source": "factorial",
+          "json_pointer": "/score_cells/6307"
+        },
+        {
+          "source": "factorial",
+          "json_pointer": "/score_cells/6342"
+        },
+        {
+          "source": "factorial",
+          "json_pointer": "/score_cells/6343"
+        },
+        {
+          "source": "factorial",
+          "json_pointer": "/score_cells/6378"
+        },
+        {
+          "source": "factorial",
+          "json_pointer": "/score_cells/6379"
+        },
+        {
+          "source": "factorial",
+          "json_pointer": "/score_cells/6414"
+        },
+        {
+          "source": "factorial",
+          "json_pointer": "/score_cells/6415"
+        },
+        {
+          "source": "factorial",
+          "json_pointer": "/score_cells/6450"
+        },
+        {
+          "source": "factorial",
+          "json_pointer": "/score_cells/6451"
+        },
+        {
+          "source": "factorial",
+          "json_pointer": "/score_cells/6486"
+        },
+        {
+          "source": "factorial",
+          "json_pointer": "/score_cells/6487"
+        },
+        {
+          "source": "factorial",
+          "json_pointer": "/score_cells/6522"
+        },
+        {
+          "source": "factorial",
+          "json_pointer": "/score_cells/6523"
+        },
+        {
+          "source": "factorial",
+          "json_pointer": "/score_cells/6558"
+        },
+        {
+          "source": "factorial",
+          "json_pointer": "/score_cells/6559"
+        },
+        {
+          "source": "factorial",
+          "json_pointer": "/score_cells/6594"
+        },
+        {
+          "source": "factorial",
+          "json_pointer": "/score_cells/6595"
+        },
+        {
+          "source": "factorial",
+          "json_pointer": "/score_cells/6630"
+        },
+        {
+          "source": "factorial",
+          "json_pointer": "/score_cells/6631"
+        },
+        {
+          "source": "factorial",
+          "json_pointer": "/score_cells/6666"
+        },
+        {
+          "source": "factorial",
+          "json_pointer": "/score_cells/6667"
+        },
+        {
+          "source": "factorial",
+          "json_pointer": "/score_cells/6702"
+        },
+        {
+          "source": "factorial",
+          "json_pointer": "/score_cells/6703"
+        },
+        {
+          "source": "factorial",
+          "json_pointer": "/score_cells/6738"
+        },
+        {
+          "source": "factorial",
+          "json_pointer": "/score_cells/6739"
+        },
+        {
+          "source": "factorial",
+          "json_pointer": "/score_cells/6774"
+        },
+        {
+          "source": "factorial",
+          "json_pointer": "/score_cells/6775"
+        },
+        {
+          "source": "factorial",
+          "json_pointer": "/score_cells/6810"
+        },
+        {
+          "source": "factorial",
+          "json_pointer": "/score_cells/6811"
+        },
+        {
+          "source": "factorial",
+          "json_pointer": "/score_cells/6846"
+        },
+        {
+          "source": "factorial",
+          "json_pointer": "/score_cells/6847"
+        },
+        {
+          "source": "factorial",
+          "json_pointer": "/score_cells/6882"
+        },
+        {
+          "source": "factorial",
+          "json_pointer": "/score_cells/6883"
+        },
+        {
+          "source": "factorial",
+          "json_pointer": "/score_cells/6918"
+        },
+        {
+          "source": "factorial",
+          "json_pointer": "/score_cells/6919"
+        },
+        {
+          "source": "factorial",
+          "json_pointer": "/score_cells/6954"
+        },
+        {
+          "source": "factorial",
+          "json_pointer": "/score_cells/6955"
+        },
+        {
+          "source": "factorial",
+          "json_pointer": "/score_cells/6990"
+        },
+        {
+          "source": "factorial",
+          "json_pointer": "/score_cells/6991"
+        }
+      ]
+    },
+    {
+      "id": "P6",
+      "title": "步驟共變異秩虧與前處理混淆",
+      "scope": "LAM 原始正常數值稽核、歷史 C33 回放、TEP 獨立比較",
+      "evidence_design": "有效秩重計、固定中心的精度消融、共同正常負擔檢查",
+      "finding": "原始 LAM MCD 共變異成分 28/45 秩不足。共用古典基線中的 LAM33 投影 MCD 為 17/19 維。另一次固定中心精度回放中，C33 正常覆核 37→1，故障命中 6→1。具名面板的 PCA 尺度對照是唯一達 Holm p < 0.05 且通過正常負擔檢查的比較。",
+      "recommendation": "按步驟報告支撐資料與有效秩，依獨立正常校準檢查精度處理。用同窗口、同評分時鐘與正規化消融比較架構。",
+      "estimates": {
+        "deficient_components": 28,
+        "total_components": 45,
+        "projected_fit_rank_by_fold": {
+          "BOSCH": [
+            23,
+            27
+          ],
+          "LAM29": [
+            18,
+            19
+          ],
+          "LAM31": [
+            19,
+            19
+          ],
+          "LAM33": [
+            17,
+            19
+          ],
+          "TEP": [
+            52,
+            52
+          ]
+        },
+        "original_normal_reviews": 37,
+        "ridge_normal_reviews": 1,
+        "original_fault_hits": 6,
+        "ridge_fault_hits": 1
+      },
+      "locators": [
+        {
+          "source": "rank",
+          "json_pointer": "/checks"
+        },
+        {
+          "source": "swapping",
+          "json_pointer": "/covariance_audit"
+        },
+        {
+          "source": "precision",
+          "json_pointer": "/folds/2"
+        },
+        {
+          "source": "paired",
+          "json_pointer": "/significant_and_normal_gate_row_indexes_zero_based"
+        }
+      ]
+    }
+  ],
+  "model_naming": {
+    "GPT4TS25-FrozenReadout": "25 observations, frozen six-layer GPT2 and normal-only linear readout",
+    "GPT4TS-FineTuned": "historical fine-tuned GPT4TS family under its original protocol"
+  }
+}
