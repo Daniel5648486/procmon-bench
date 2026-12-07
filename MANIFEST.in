@@ -1,0 +1,2 @@
+include CITATION.cff .zenodo.json Dockerfile Makefile .dockerignore
+recursive-include tests *.py

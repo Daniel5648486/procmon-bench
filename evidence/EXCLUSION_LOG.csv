@@ -1,0 +1,8 @@
+Paper_ID,PDF,Decision,Reason,PDF_Pages
+10.1109/aics60730.2023.10470831,https://doi.org/10.1109/aics60730.2023.10470831,Exclude,Primary experiment is a manufacturer-supplied dataset without an eligible benchmark comparison in the experimental section,2–3
+10.3390/s21113880,https://doi.org/10.3390/s21113880,Exclude,LAM 9600 signal illustrates the concept in Fig. 2 while the validation uses private diffusion process data,3–4 and 9–10
+10.3390/electronics11020253,https://doi.org/10.3390/electronics11020253,Exclude,Private ICP etch spectroscopy and data available on request,2 and 13
+10.3390/electronics12030585,https://doi.org/10.3390/electronics12030585,Exclude,Private etch tooling data declared available on request and class-imbalance experiment,6 and 13
+arXiv:2210.02186,https://arxiv.org/abs/2210.02186,Context,Public anomaly detection benchmarks do not include the protocol's qualifying TEP or etch datasets,6 and 13–16
+arXiv:2302.11939,https://arxiv.org/abs/2302.11939,Context,Public anomaly detection benchmarks do not include the protocol's qualifying TEP or etch datasets,6 and 13
+10.1016/j.asoc.2021.108138,https://doi.org/10.1016/j.asoc.2021.108138,Exclude arm only,Private Chinese packaging-factory plasma etch data; eligible TEP classification arm retained,12–13

@@ -1,0 +1,258 @@
+{
+  "included_verified_studies": 18,
+  "excluded_templates": 2,
+  "excluded_unverified": 0,
+  "scope": "Author-approved journal snapshot of screened papers. No pooled prevalence or effect synthesis.",
+  "denominator_rules": {
+    "randomized_onset": "(Randomized + Both) / (Fixed + Randomized + Both)",
+    "other_indicators": "Yes / (Yes + No). Unclear and NA are enumerated separately."
+  },
+  "by_stratum": {
+    "primary_monitoring": {
+      "label": "Primary monitoring",
+      "included_verified_studies": 11,
+      "paper_ids": [
+        "10.1109/tsm.2022.3216032",
+        "10.55730/1300-0632.3867",
+        "10.3390/math10142526",
+        "10.1016/j.compchemeng.2025.109177",
+        "10.1016/j.compchemeng.2022.107853",
+        "10.3390/s22010227",
+        "10.1016/j.compchemeng.2021.107467",
+        "10.1038/s41598-026-48227-6",
+        "10.1080/09540091.2026.2707826",
+        "10.1016/j.compchemeng.2021.107654",
+        "10.1016/j.compchemeng.2024.108887"
+      ],
+      "onset_counts": {
+        "Fixed": 7,
+        "Randomized": 0,
+        "Both": 0,
+        "Observed": 0,
+        "Mixed": 0,
+        "Unclear": 4,
+        "NA": 0
+      },
+      "randomized_onset": {
+        "numerator": 0,
+        "denominator": 7,
+        "fraction": 0.0
+      },
+      "indicators": {
+        "Reports_Active_Time": {
+          "label": "Reports normal alarm active time",
+          "yes": 0,
+          "no": 11,
+          "unclear": 0,
+          "not_applicable": 0,
+          "denominator": 11,
+          "fraction_yes": 0.0
+        },
+        "Reports_Wafer_Review_Rate": {
+          "label": "Reports normal wafer review rate",
+          "yes": 0,
+          "no": 2,
+          "unclear": 1,
+          "not_applicable": 8,
+          "denominator": 2,
+          "fraction_yes": 0.0
+        },
+        "Baseline_Tuning_Fairness": {
+          "label": "Documents comparable baseline tuning",
+          "yes": 0,
+          "no": 5,
+          "unclear": 6,
+          "not_applicable": 0,
+          "denominator": 5,
+          "fraction_yes": 0.0
+        },
+        "Norm_Ablated": {
+          "label": "Controls normalization in an ablation",
+          "yes": 0,
+          "no": 11,
+          "unclear": 0,
+          "not_applicable": 0,
+          "denominator": 11,
+          "fraction_yes": 0.0
+        },
+        "Cross_Campaign_Tested": {
+          "label": "Tests a held-out campaign",
+          "yes": 0,
+          "no": 3,
+          "unclear": 0,
+          "not_applicable": 8,
+          "denominator": 3,
+          "fraction_yes": 0.0
+        },
+        "Code_Available": {
+          "label": "Provides accessible code",
+          "yes": 1,
+          "no": 0,
+          "unclear": 10,
+          "not_applicable": 0,
+          "denominator": 1,
+          "fraction_yes": 1.0
+        }
+      }
+    },
+    "classification": {
+      "label": "Classification",
+      "included_verified_studies": 5,
+      "paper_ids": [
+        "10.3390/act13110440",
+        "10.3390/pr14162569",
+        "10.1016/j.jii.2021.100216",
+        "10.1016/j.compchemeng.2021.107531",
+        "10.1016/j.asoc.2021.108138"
+      ],
+      "onset_counts": {
+        "Fixed": 3,
+        "Randomized": 0,
+        "Both": 0,
+        "Observed": 0,
+        "Mixed": 0,
+        "Unclear": 0,
+        "NA": 2
+      },
+      "randomized_onset": {
+        "numerator": 0,
+        "denominator": 3,
+        "fraction": 0.0
+      },
+      "indicators": {
+        "Reports_Active_Time": {
+          "label": "Reports normal alarm active time",
+          "yes": 0,
+          "no": 5,
+          "unclear": 0,
+          "not_applicable": 0,
+          "denominator": 5,
+          "fraction_yes": 0.0
+        },
+        "Reports_Wafer_Review_Rate": {
+          "label": "Reports normal wafer review rate",
+          "yes": 0,
+          "no": 0,
+          "unclear": 0,
+          "not_applicable": 5,
+          "denominator": 0,
+          "fraction_yes": null
+        },
+        "Baseline_Tuning_Fairness": {
+          "label": "Documents comparable baseline tuning",
+          "yes": 0,
+          "no": 3,
+          "unclear": 2,
+          "not_applicable": 0,
+          "denominator": 3,
+          "fraction_yes": 0.0
+        },
+        "Norm_Ablated": {
+          "label": "Controls normalization in an ablation",
+          "yes": 0,
+          "no": 5,
+          "unclear": 0,
+          "not_applicable": 0,
+          "denominator": 5,
+          "fraction_yes": 0.0
+        },
+        "Cross_Campaign_Tested": {
+          "label": "Tests a held-out campaign",
+          "yes": 0,
+          "no": 0,
+          "unclear": 0,
+          "not_applicable": 5,
+          "denominator": 0,
+          "fraction_yes": null
+        },
+        "Code_Available": {
+          "label": "Provides accessible code",
+          "yes": 0,
+          "no": 0,
+          "unclear": 5,
+          "not_applicable": 0,
+          "denominator": 0,
+          "fraction_yes": null
+        }
+      }
+    },
+    "narrative": {
+      "label": "Narrative only",
+      "included_verified_studies": 2,
+      "paper_ids": [
+        "10.24425/bpasts.2024.150812",
+        "10.1016/j.compchemeng.2023.108453"
+      ],
+      "onset_counts": {
+        "Fixed": 2,
+        "Randomized": 0,
+        "Both": 0,
+        "Observed": 0,
+        "Mixed": 0,
+        "Unclear": 0,
+        "NA": 0
+      },
+      "randomized_onset": {
+        "numerator": 0,
+        "denominator": 2,
+        "fraction": 0.0
+      },
+      "indicators": {
+        "Reports_Active_Time": {
+          "label": "Reports normal alarm active time",
+          "yes": 0,
+          "no": 0,
+          "unclear": 2,
+          "not_applicable": 0,
+          "denominator": 0,
+          "fraction_yes": null
+        },
+        "Reports_Wafer_Review_Rate": {
+          "label": "Reports normal wafer review rate",
+          "yes": 0,
+          "no": 0,
+          "unclear": 0,
+          "not_applicable": 2,
+          "denominator": 0,
+          "fraction_yes": null
+        },
+        "Baseline_Tuning_Fairness": {
+          "label": "Documents comparable baseline tuning",
+          "yes": 0,
+          "no": 0,
+          "unclear": 1,
+          "not_applicable": 1,
+          "denominator": 0,
+          "fraction_yes": null
+        },
+        "Norm_Ablated": {
+          "label": "Controls normalization in an ablation",
+          "yes": 0,
+          "no": 2,
+          "unclear": 0,
+          "not_applicable": 0,
+          "denominator": 2,
+          "fraction_yes": 0.0
+        },
+        "Cross_Campaign_Tested": {
+          "label": "Tests a held-out campaign",
+          "yes": 0,
+          "no": 0,
+          "unclear": 0,
+          "not_applicable": 2,
+          "denominator": 0,
+          "fraction_yes": null
+        },
+        "Code_Available": {
+          "label": "Provides accessible code",
+          "yes": 0,
+          "no": 0,
+          "unclear": 2,
+          "not_applicable": 0,
+          "denominator": 0,
+          "fraction_yes": null
+        }
+      }
+    }
+  }
+}
