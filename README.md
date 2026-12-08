@@ -1,5 +1,7 @@
 # procmon-bench
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24961042.svg)](https://doi.org/10.5281/zenodo.24961042)
+
 An installable evaluation toolkit for causal fault monitoring in TEP and wafer processes. It tracks early new notices, late confirmed coverage, normal notification burden, and normal alarm active time. The wafer protocol adds normal wafer review and reports independent quality or fault labels at the wafer level.
 
 ```sh
